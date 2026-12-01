@@ -11,6 +11,7 @@ jobs:
         runs-on: ubuntu-slim
         steps:
             - uses: actions/checkout@v2
+            - run: npm install -g yarn # ubuntu-slim has no global yarn
             - run: rm -rf node_modules && yarn install --frozen-lockfile && yarn prod
             - uses: FirebaseExtended/action-hosting-deploy@v0
               with:
